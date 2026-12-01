@@ -130,7 +130,35 @@ class TeacherProfile(models.Model):
 
     phone = models.CharField(max_length=15, blank=True)
     address = models.TextField(blank=True)
+    present_address = models.TextField(blank=True, default='')
     email = models.EmailField(blank=True, null=True)
+
+    # Personal / Family fields
+    MARITAL_STATUS_CHOICES = (
+        ('single', 'Single'),
+        ('married', 'Married'),
+        ('divorced', 'Divorced'),
+        ('widowed', 'Widowed'),
+    )
+    marital_status = models.CharField(max_length=10, choices=MARITAL_STATUS_CHOICES, blank=True, default='')
+    no_of_children = models.PositiveIntegerField(default=0)
+    nationality = models.CharField(max_length=50, blank=True, default='')
+    qualification = models.CharField(max_length=100, blank=True, default='')
+    prior_experience = models.CharField(max_length=200, blank=True, default='')
+    blood_group = models.CharField(max_length=10, blank=True, default='')
+    religion = models.CharField(max_length=50, blank=True, default='')
+
+    # Father fields
+    father_cnic = models.CharField(max_length=20, blank=True, default='')
+    father_occupation = models.CharField(max_length=100, blank=True, default='')
+
+    # Husband fields (for married female employees)
+    husband_name = models.CharField(max_length=100, blank=True, default='')
+    husband_dob = models.DateField(null=True, blank=True)
+    husband_cnic = models.CharField(max_length=20, blank=True, default='')
+    husband_occupation = models.CharField(max_length=100, blank=True, default='')
+    husband_contact = models.CharField(max_length=15, blank=True, default='')
+    husband_address = models.TextField(blank=True, default='')
 
     # Salary fields
     salary = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="Basic Monthly/Daily Salary")
